@@ -102,7 +102,7 @@ applyBtn.onclick = function applyFilter() {
 
       let header = document.createElement("div");
       header.className = "question-detail-info";
-      header.innerHTML = `<div>Score Band: ${info.score_band_range_cd} (${bands[info.score_band_range_cd]})</div><div>Domain: ${info.primary_class_cd_desc} (${info.primary_class_cd})</div><div>Skill: ${info.skill_desc} (${info.skill_cd})</div><div class="monospace">Question ID: ${info.questionId}</div><div class="monospace">External ID: ${extID}</div><div class="monospace">Created: ${info.createDate}, ${new Date(info.createDate)}</div><div class="monospace">Updated: ${info.updateDate}, ${new Date(info.createDate)}</div>`;
+      header.innerHTML = `<div>Score Band: ${info.score_band_range_cd} (${bands[info.score_band_range_cd]})</div><div>Domain: ${info.primary_class_cd_desc} (${info.primary_class_cd})</div><div>Skill: ${info.skill_desc} (${info.skill_cd})</div><div>Active: ${readingLiveItems.includes(extID) ? "Yes" : "No"}</div><div class="monospace">Question ID: ${info.questionId}</div><div class="monospace">External ID: ${extID}</div><div class="monospace">createDate: ${info.createDate}, ${new Date(info.createDate)}</div>`;
       header.onclick = () => copy(info.questionId);
       question.appendChild(header);
 
